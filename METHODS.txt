@@ -1,0 +1,60 @@
+Rishabh Pant's white-ball batting: the IPL slowdown in numbers
+CricketDream Research • 29 December 2026
+Canonical (on publication): https://www.cricketdream.in/research/rishabh-pant-white-ball
+
+DATA & REPRODUCTION
+Cricsheet, https://cricsheet.org/downloads/, Open Data Commons
+Attribution License v1.0 https://opendatacommons.org/licenses/by/1-0/.
+Data from Cricsheet, redistributed only as original aggregate tables.
+Download these four named JSON archives from https://cricsheet.org/downloads/
+on the same snapshot (29 December 2026); upstream archives change in place:
+ipl_json.zip, t20s_male_json.zip, odis_male_json.zip, tests_male_json.zip.
+INPUT-CHECKSUMS.txt identifies exact inputs. No raw data, images or third-party
+editorial content included. Python 3 standard library only:
+python3 audit.py /path/to/zips > batting.csv
+python3 adjust.py /path/to/zips peers.csv > adjusted.csv
+shasum -a 256 -c CHECKSUMS.txt
+
+IPL 1243 files through May 31 2026; T20I 3697, ODI 2660 through Dec 21;
+Tests 909 through Dec 17. Last observed Pant innings dates IPL May 23
+2026, ODI Aug 7 2024, T20I July 28 2024, Test Nov 27 2026.
+Pant identity is Cricsheet register 919a3be2 (RR Pant across these files).
+Exclude super overs. Runs credited to batter, BF no wides, include no-balls
+faced (matches league scorecard totals), zero batter runs are not necessarily
+team dot balls (e.g. byes). Nonboundary running fours/sixes excluded.
+Dismissals including nonstriker run-outs; retired hurt and retired not out
+excluded. First appearance at crease is counted as slot, two openers' order
+reflects first recorded striker, not a preannounced lineup. Innings count
+includes zero-ball dismissals. Period phase rows have no innings denominator.
+Comparison: all other IPL batters or India-only T20I batters, same season,
+phase (zero-indexed overs 0–5,6–14,15–19; fixed ranges, not actual
+powerplay boundaries in shortened matches), broad position (1–2,3–5,6+).
+For each cell multiply peer runs/ball by Pant balls; sum across cells. Same
+procedure for zero-batter-run frequency. This is descriptive standardization,
+not a causal model or estimate controlling opposition, venue, match pressure,
+pitch, boundary size, toss or whether batting first/chasing. Short phases,
+selection and late-over survival matter. No unverified bowler-style
+classification; no shot-choice evidence in data. "striker_dismissals" in
+adjusted and peers excludes nonstriker run-outs and is not total wickets.
+Peer table covers players at positions 3–5 in 2025–26 with ≥200 balls.
+No selection is a proof of role or optimal tactics.
+
+VERIFICATION LEDGER
+IPL official season and career stats, exact all season runs and BF, career
+3865/2633, 115 dismissals, 349 fours/181 sixes:
+https://www.iplt20.com/players/7ab8f25f-7187-45ca-b6cc-f3e966d7bf54/rishabh-pant/stats
+June 23 2026 official trade to Delhi:
+https://www.iplt20.com/news/article/rishabh-pant-and-kuldeep-yadav-complete-high-profile-trade-between-dc-and-lsg
+BCCI official T20I career 1209/950, 52 dismissals, 66 innings:
+https://www.bcci.tv/players/7ab8f25f-7187-45ca-b6cc-f3e966d7bf54/rishabh-pant/stats
+Cricket Australia ODI career confirms 871/820, 26 dismissals, 27 innings:
+https://www.cricket.com.au/players/CA:10914
+Cricsheet explicitly withholds Afghanistan matches, so T20I observed
+1142/910, 51 dismissals, 63 innings (67 runs/40 balls short); do not
+represent these ball-level results as full career. Test 3795 vs current
+3876; omitted June 2026 Afghanistan 81/121 independently recorded:
+https://www.bcci.tv/matches/0e966904-9653-4b3f-937c-90f01e42d0e2/india-vs-afghanistan/scorecard
+No omission was found in ODI or IPL batting runs and BF. Independent
+second raw-archive implementation matched headline IPL cells and standards
+exactly. This is an internal verification, not external peer review. No inference about
+health or psychology. All public conclusions are observational.

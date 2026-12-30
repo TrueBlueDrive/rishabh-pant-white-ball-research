@@ -43,3 +43,13 @@ Separate independent calculation matched all headline IPL outcomes.
 No external peer review, prediction, or causal inference. See the source
 ledger for Afghanistan match omissions in T20I and Test and the comparison
 method's limitations.
+
+## 30 December update: Match-level contextual batting pace and outcomes
+
+The original batting and matched-scoring files above are unchanged. The additional study contains derived match and season aggregates, actual team outcomes, recorded Player-of-the-Match awards, first-ten-ball rates, and contextual runs above or below a role/phase/season benchmark. The operational +10-run threshold marks high-surplus contributions and may be changed in the interactive article. It does not attribute wins causally to an individual. No Test pace benchmark or missing-cell imputation is used.
+
+See [detailed extension methodology](IMPACT-METHODS.txt), [match aggregates](data/match-impact.csv), [season aggregates](data/season-impact.csv), and [reproduction script](code/match-impact.py). Original raw archive filenames and checksums are unchanged. Reproduce with `python3 code/match-impact.py /path/to/input/archives /tmp/impact-out pant`. No raw source deliveries are redistributed. The underlying data licence and original code-sharing terms remain as stated in DATA-LICENSE.md.
+
+The new derived match/season aggregates are made available under [ODC-BY 1.0](https://opendatacommons.org/licenses/by/1-0/), containing information from [Cricsheet](https://cricsheet.org/downloads/). Preserve attribution and the [original source licence text](CRICSHEET-ODC-BY-LICENSE.txt); [Cricsheet licensing information](https://cricsheet.org/licensing/). The original repository DATA-LICENSE.md and code-sharing terms are unchanged.
+
+For the independently checked official match and selection statements, see the [supplementary editorial source ledger](EDITORIAL-SOURCE-LEDGER.txt). These are references to factual verification, not an alternative redistributed source database.

@@ -1,0 +1,26 @@
+CricketDream Research — Match outcomes and contextual batting pace, 30 December 2026
+Extension of the original 29 December study; no source snapshot or original table overwritten.
+
+Input: the same four Cricsheet JSON archives and SHA-256 checksums in INPUT-CHECKSUMS.txt. See the original README for exact source gaps and official career reconciliation. Derived aggregate match and season rows contain information from Cricsheet https://cricsheet.org/downloads/ under Open Data Commons Attribution License 1.0 https://opendatacommons.org/licenses/by/1-0/. These derived match/season CSV and JSON files are made available under ODC-BY 1.0, with no additional restrictions on the rights provided by that licence. Preserve source attribution and licence notices. The original licence text from the identical four source ZIPs is in CRICSHEET-ODC-BY-LICENSE.txt. No raw upstream match JSON, third-party imagery or editorial copy redistributed. The underlying data and existing code licences remain unchanged; the original editorial analysis and graphics notice does not override them.
+Definitions:
+- One row per archive match where the player's registered identity is listed in a team roster, including did-not-bat and abandoned fixtures. Roster-level W/L/other includes these rows. Explicit outcome winner, or eliminator winner if recorded, determines team result; absent result is unknown. Match awards from player_of_match only (missing field = unknown, rather than zero award).
+- Dates are the first match date; season = calendar year. Match innings are counted when player first appears as batter/non-striker; Test matches may have up to two. Batter runs and credited balls exclude wides, include non-wide no-balls, and omit super-over innings. Dismissals include ordinary non-striker run-outs but exclude retired hurt/not out.
+- IPL expected runs = for each faced ball, mean batter runs by other players in same season x fixed over bands 1–6, 7–15, 16–20 x batting-position bands 1–2, 3–5, 6+. Position defined by first appearance including non-striker. T20I and ODI use other India batters as comparator, ODI bands 1–10, 11–40, 41–50. Fixed phases are not rain-adjusted powerplays. Exact fractions used; decimal export to 8 places. Sum expected runs; actual minus expected = surplus.
+- A match is unscored if it has zero balls or any missing peer cell. No missing-cell imputation. Rahul has 2 T20I matches spanning 16 unmatched balls (11 December 2019 and 26 January 2020), which are excluded entirely from matched totals but retained for batting and outcomes. No Test pace surplus: a Test scoring-speed benchmark is not directly comparable to limited overs.
+- +10 run default threshold is illustrative, not optimized or trained on outcomes. User-selectable sensitivities +5 and +15. High-surplus win = actual team win among fully scored decided matches with surplus >= threshold. Comparison group = fully scored decided matches below threshold. No-result/draw/tie or unscored matches are excluded from both denominators. Small samples, endogenous batting opportunity, unadjusted conditions, opposition, target, innings progression, shot intent, wickets in hand and player survival limit interpretation. No causal wins credited, no win probability or projection.
+- KL Rahul IPL archive: 160 roster rows vs 159 official appearances; 8 May 2025 abandoned Dharamsala fixture has no Rahul batting and later replay, retained explicitly as archive row. 150 batting innings and official 5,815 runs/4,179 balls reconcile. One 2022 batting appearance on zero credited balls has no pace score.
+- Aggregate international data omit Afghanistan matches, consistent with original study. No missing matches reconstructed.
+Run: python3 match-impact.py /path/to/four/input/archives /path/to/output pant|rahul
+Outputs match-impact.csv/json and season-impact.csv/json. JSON used for page; CSV for reproduction. Files are derived aggregates, not raw records.
+Official IPL corroboration:
+https://www.iplt20.com/players/7ab8f25f-7187-45ca-b6cc-f3e966d7bf54/rishabh-pant/stats
+https://www.iplt20.com/players/b0c05c29-721f-4c87-aeba-ba5e3eba9c95/kl-rahul/stats
+https://www.iplt20.com/news/article/tata-ipl-2025-match-70-lsg-vs-rcb-match-report
+https://www.iplt20.com/news/article/tata-ipl-2026-match-50-lsg-v-rcb-match-report
+https://www.iplt20.com/news/article/report-m42-dd-vs-srh
+https://www.iplt20.com/matches/237299/delhi-capitals-vs-punjab-kings/match-details
+https://www.iplt20.com/matches/0b6a338f-4174-4930-876c-a382a1253822/royal-chal-bengaluru-vs-delhi-capitals/match-details
+https://cricsheet.org/format/json/
+
+https://cricsheet.org/licensing/
+https://www.iplt20.com/news/article/match-report-eliminator-dc-vs-srh
